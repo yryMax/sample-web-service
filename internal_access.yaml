@@ -1,0 +1,42 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: internal-access
+  namespace: default
+spec:
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/default/sa/twofa"]
+      to:
+        - operation:
+            hosts: ["user-auth.default.svc.cluster.local"]
+
+    - from:
+        - source:
+            principals: ["cluster.local/ns/default/sa/twofa"]
+      to:
+        - operation:
+            hosts: ["transaction.default.svc.cluster.local"]
+
+    - from:
+        - source:
+            principals: [ "cluster.local/ns/default/sa/twofa" ]
+      to:
+        - operation:
+            hosts: [ "mysql.default.svc.cluster.local" ]
+
+    - from:
+        - source:
+            principals: [ "cluster.local/ns/default/sa/user-auth" ]
+      to:
+        - operation:
+            hosts: [ "mysql.default.svc.cluster.local" ]
+
+    - from:
+        - source:
+            principals: [ "cluster.local/ns/default/sa/transaction"]
+      to:
+        - operation:
+            hosts: ["api.stripe.com"]

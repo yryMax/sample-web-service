@@ -1,0 +1,28 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: external-access
+  namespace: default
+spec:
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            ipBlocks:
+              - "192.168.65.3/32"
+      to:
+        - operation:
+            paths:
+              - "/failure"
+              - "/success"
+    - from:
+          - source:
+              ipBlocks:
+                - "0.0.0.0/0"
+      to:
+            - operation:
+                paths:
+                  - "/*"
+                notPaths:
+                  - "/failure"
+                  - "/success"

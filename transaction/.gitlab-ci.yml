@@ -1,0 +1,28 @@
+image: gradle:8.10-jdk17
+
+stages:
+  - build
+  - staticAnalysis
+  - test
+
+build:
+  stage: build
+  script:
+    - cd transaction
+    - gradle assemble testClasses
+
+staticAnalysis:
+  stage: staticAnalysis
+  script:
+    - cd transaction
+    - gradle runCK checkCKMetrics
+  allow_failure: false
+
+
+test:
+  stage: test
+  script:
+    - cd transaction
+    - gradle test jacocoTestReport
+    - cat build/jacocoHtml/index.html | grep -Po "Total.*?([0-9]{1,3})%"
+  coverage: /([0-9]{1,3})%/

@@ -1,0 +1,9 @@
+{
+    "name": "",
+    "coordinates": "",
+    "genderRestriction": "", // Male | Female | No Restriction
+    "securityLevel": "",  // Low | Medium | High
+    "customized features" : {
+
+    }
+}

@@ -1,0 +1,50 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: router
+  namespace: default
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - istio-system/my-https-gateway
+  http:
+    - match: # user_auth microservice
+        - uri:
+            prefix: "/2fa"
+      route:
+        - destination:
+            host: user-auth
+            port:
+              number: 8081
+
+    - match: # operator_backend microservice
+        - uri:
+            prefix: "/api/prison"
+      route:
+        - destination:
+            host: twofa
+            port:
+              number: 8081
+
+    - match: # transaction microservice
+        - uri:
+            exact: "/getHistory"
+        - uri:
+            prefix: "/transfer"
+      route:
+        - destination:
+            host: transaction
+            port:
+              number: 8086
+
+    - match:
+        - uri:
+            exact: "/failure"
+        - uri:
+            prefix: "/success"
+      route:
+        - destination:
+            host: transaction
+            port:
+              number: 8086
